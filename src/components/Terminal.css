@@ -1,0 +1,117 @@
+/* 3270 Terminal Styles */
+
+@font-face {
+  font-family: '3270';
+  src: url('/fonts/3270-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: '3270 Condensed';
+  src: url('/fonts/3270Condensed-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Color variables */
+:root {
+  --color-default: #33ff33;
+  --color-green: #33ff33;
+  --color-blue: #5555ff;
+  --color-red: #ff5555;
+  --color-pink: #ff55ff;
+  --color-cyan: #55ffff;
+  --color-yellow: #ffff55;
+  --color-white: #ffffff;
+  --terminal-bg: #0a0a0a;
+  --protected-color: #00aaff;
+}
+
+.terminal {
+  background-color: var(--terminal-bg);
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.1);
+  outline: none;
+  overflow: hidden;
+}
+
+.terminal:focus {
+  box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.2), 0 0 5px rgba(0, 255, 0, 0.3);
+}
+
+.terminal-screen {
+  font-family: '3270', 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: pre;
+  color: var(--color-green);
+}
+
+.terminal-row {
+  display: block;
+  height: 1.2em;
+}
+
+.terminal-cell {
+  display: inline-block;
+  width: 0.6em;
+  text-align: center;
+}
+
+/* Cursor - colors set via inline styles based on cell's foreground */
+.terminal-cell.cursor {
+  animation: cursor-blink 1s infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0.3;
+  }
+}
+
+/* Field markers */
+.terminal-cell.field-start {
+  color: transparent;
+}
+
+/* Protected fields */
+.terminal-cell.protected {
+  color: var(--protected-color);
+}
+
+/* Hidden fields */
+.terminal-cell.hidden {
+  color: transparent !important;
+}
+
+/* Highlights - reverse is handled inline for proper color swapping */
+.terminal-cell.reverse {
+  /* Colors set via inline styles */
+}
+
+.terminal-cell.underscore {
+  text-decoration: underline;
+}
+
+.terminal-cell.blink {
+  animation: text-blink 0.5s infinite;
+}
+
+@keyframes text-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Selection (future) */
+.terminal-cell.selected {
+  background-color: rgba(0, 255, 0, 0.3);
+}

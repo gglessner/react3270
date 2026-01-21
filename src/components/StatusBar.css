@@ -1,0 +1,60 @@
+/* StatusBar Styles */
+
+.status-bar {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-top: 1px solid #333;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  color: #888;
+}
+
+.status-left,
+.status-center,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-indicator {
+  font-weight: 500;
+}
+
+.status-indicator.connected {
+  color: #33ff33;
+}
+
+.status-indicator.disconnected {
+  color: #ff5555;
+}
+
+.status-badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.tn3270e {
+  background: #2a3a5a;
+  color: #55aaff;
+}
+
+.status-aid {
+  color: #ffd700;
+}
+
+.status-cursor {
+  font-family: 'Consolas', 'Monaco', monospace;
+  color: #aaa;
+}
+
+.status-model {
+  color: #666;
+  font-style: italic;
+}

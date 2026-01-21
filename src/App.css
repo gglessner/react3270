@@ -1,0 +1,190 @@
+/* react3270 Main App Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #1a1a1a;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.app-header {
+  background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #333;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Connection settings */
+.conn-settings {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.conn-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.conn-label.tls-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.conn-input {
+  background: #252525;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 13px;
+  color: #fff;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.conn-input:focus {
+  outline: none;
+  border-color: #33ff33;
+  background: #2a2a2a;
+}
+
+.conn-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.server-input {
+  width: 120px;
+}
+
+.port-input {
+  width: 60px;
+}
+
+.tls-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: #33ff33;
+  cursor: pointer;
+}
+
+.tls-checkbox:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #33ff33;
+  text-shadow: 0 0 10px rgba(51, 255, 51, 0.3);
+  margin: 0;
+}
+
+.app-header .subtitle {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Connection buttons */
+.conn-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.conn-btn.connect {
+  background: #2d8a2d;
+  color: #fff;
+}
+
+.conn-btn.connect:hover:not(:disabled) {
+  background: #3da33d;
+}
+
+.conn-btn.disconnect {
+  background: #8a2d2d;
+  color: #fff;
+}
+
+.conn-btn.disconnect:hover:not(:disabled) {
+  background: #a33d3d;
+}
+
+.conn-btn:disabled,
+.conn-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.app-main {
+  flex: 1;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure terminal takes full space */
+.app-main .terminal {
+  flex: 1;
+}
+
+/* Scanline effect (optional - uncomment for retro look) */
+/*
+.app-main::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1) 0px,
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+*/
